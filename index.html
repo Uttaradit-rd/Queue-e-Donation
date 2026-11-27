@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กำลังเข้าสู่ระบบจองคิว...</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f4f8; color: #1e3a8a; }
+  </style>
+</head>
+<body>
+  <div id="status">กำลังเชื่อมต่อข้อมูล LINE กรุณารอสักครู่...</div>
+
+  <script>
+    const MY_LIFF_ID = '2012778287-8wOsmg1s';
+    // นำ URL ของ Web App (/exec) ล่าสุดของคุณมาวางตรงนี้
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/รหัส_DEPLOY_ของคุณ/exec';
+
+    async function start() {
+      try {
+        await liff.init({ liffId: MY_LIFF_ID });
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+        const profile = await liff.getProfile();
+        const uid = profile.userId || 'GUEST';
+        // ส่งต่อมาที่ Google Apps Script พร้อมแนบ userId มาด้วย
+        window.location.replace(GAS_WEB_APP_URL + '?userId=' + encodeURIComponent(uid));
+      } catch (err) {
+        document.getElementById('status').innerText = 'เกิดข้อผิดพลาด: ' + err.message;
+      }
+    }
+    start();
+  </script>
+</body>
+</html>
